@@ -1,2 +1,2 @@
-# Full Corners and Sides Match Mode
+## Full Corners and Sides Match Mode
 
