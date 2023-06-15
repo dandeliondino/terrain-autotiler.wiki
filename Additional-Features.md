@@ -1,4 +1,4 @@
-## Full Corners and Sides Match Mode
+## Corners and Sides Match Modes
 
 
 ## Ignore Terrain
