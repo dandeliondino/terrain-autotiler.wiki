@@ -14,7 +14,7 @@ Godot 4 does not choose peering bits between different terrains deterministicall
 
 
 ### [Issue #70218: Terrain set gives unexpected results, algorithm creates bit masks impossible to express in 3x3 minimal](https://github.com/godotengine/godot/issues/70218)
-This issue shows the editor choosing non-matching tiles when it has too many tiles to choose from. The MRP has many terrains, and a full 47-tile set for transitions back and forth between them. This means, for the water and beach tiles here, that there are 47 tiles of water on beach and 47 tiles of beach on water. Water is listed first.
+This issue shows the editor choosing non-matching tiles when it has too many tiles to choose from. The MRP has many terrains, and full 47-tile sets for transitions back and forth between them. This means, for the water and beach tiles here, that there are 47 tiles of water on beach and 47 tiles of beach on water. Water is listed first.
 
 [[/media/godot_issues/70218_editor_before.gif|GIF demonstrating issue #70218 in Godot 4]]
 
@@ -28,10 +28,12 @@ In this case, water and beach both have a full set of their own and each other's
 
 
 Here is the terrains list before:
+
 [[/media/godot_issues/70218_terrains_before.png|Original terrain order in issue #70218]]
 
 
 Here is the terrains list after swapping beach and water:
+
 [[/media/godot_issues/70218_terrains_after.png|Edited terrain order in issue #70218]]
 
 (Note: Changing terrain order erases the center bits, and can cause the editor to crash -- both of which occurred here when I did this. Back up first.)
