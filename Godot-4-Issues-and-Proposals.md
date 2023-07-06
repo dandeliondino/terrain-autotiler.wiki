@@ -23,7 +23,7 @@ In this case, water and beach both have a full set of their own and each other's
 
 
 Here is the terrains list before:
-[[/media/godot_issues/70218_terrains_original.png|Original terrain order in issue #70218]]
+[[/media/godot_issues/70218_terrains_before.png|Original terrain order in issue #70218]]
 
 
 Here is the terrains list after swapping beach and water:
