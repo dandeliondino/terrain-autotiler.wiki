@@ -8,6 +8,13 @@ Godot 4's terrain algorithm can't fully update the neighboring tiles, and this c
 [[/media/godot_issues/64300.gif|GIF demonstrating issue #64300 in Godot 4 and Terrain Autotiler]]
 
 
+#### [Issue #76493: Godot 4 - TileMap Terrain paints incorrect tiles from unrelated terrains](https://github.com/godotengine/godot/issues/76493)
+
+Godot 4 does not choose peering bits between different terrains deterministically. They differ based on draw order, which tiles are available for update, and the terrain order in the TileSet. As seen with issue #70218 below, Terrain Autotiler also makes choices based on the terrain order in the TileSet. But in a case like this, it always prefers a solution that does not introduce a third terrain.
+
+[[/media/godot_issues/76493.gif|GIF demonstrating issue #76493 in Godot and Terrain Autotiler]]
+
+
 #### [Issue #70218: Terrain set gives unexpected results, algorithm creates bit masks impossible to express in 3x3 minimal](https://github.com/godotengine/godot/issues/70218)
 This issue shows the editor choosing non-matching tiles when it has too many tiles to choose from. The MRP has many terrains, and a full 47-tile set for transitions back and forth between them. This means, for the water and beach tiles here, that there are 47 tiles of water on beach and 47 tiles of beach on water. Water is listed first.
 
@@ -45,8 +52,6 @@ Despite the differences in peering bit selection, the editor still chooses some 
 
 
 
-
-
 #### [Issue #73903: TileMap terrain system gives different results depending the order you place the tiles](https://github.com/godotengine/godot/issues/73903)
 
 This issues involves a Corners and Sides TileSet that is missing one tile. Godot sometimes draws it correctly in the end, sometimes doesn't, and when it doesn't the results are inconsistent. It also choose non-matching tiles as as you draw, even though there are always correct tiles available.
@@ -57,10 +62,6 @@ That being said, Terrain Autotiler is better optimized for working with full set
 
 [[/media/godot_issues/73903.gif|GIF demonstrating issue #73903 in Godot and Terrain Autotiler]]
 
-
-#### [Issue #76493: Godot 4 - TileMap Terrain paints incorrect tiles from unrelated terrains](https://github.com/godotengine/godot/issues/76493)
-
-[[/media/godot_issues/76493.gif|GIF demonstrating issue #76493 in Godot and Terrain Autotiler]]
 
 
 #### [Issue #71829: Tilemap tools in terrain mode 'connect mode' and 'path mode' not behaving as described or in a predictable way.](https://github.com/godotengine/godot/issues/71829)
