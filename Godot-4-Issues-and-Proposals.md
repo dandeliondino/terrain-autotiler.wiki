@@ -80,8 +80,8 @@ Terrain Autotiler is not an overhaul of the underlying terrains system, just the
 However, it is able to correctly place the bridge tiles as described in [this comment](https://github.com/godotengine/godot-proposals/issues/5575#issuecomment-1278885451).
 
 This was an interesting challenge to the algorithm. In order to work consistently, it requires:
-    - Being able to change tiles of neighboring cells completely freely. This means that the neighbor's neighbors 2 cells away from the painted tile must also be able to change their tiles.
-    - That the algorithm chooses water peering bits over empty peering bits for the road tile -- even though choosing empty peering bits is *far* more likely to result in a successful match in most cases. (There are only 2 road tiles with water peering bits but there is a full set of road tiles with empty peering bits.) This means the algorithm has to infer when the user wants peering bits with an incomplete set of tiles to be placed -- and also when they don't, since doing it routinely would cause slowdowns or non-matching tiles.
+- Being able to change tiles of neighboring cells completely freely. This means that the neighbor's neighbors 2 cells away from the painted tile must also be able to change their tiles.
+- That the algorithm chooses water peering bits over empty peering bits for the road tile -- even though choosing empty peering bits is *far* more likely to result in a successful match in most cases. (There are only 2 road tiles with water peering bits but there is a full set of road tiles with empty peering bits.) This means the algorithm has to infer when the user wants peering bits with an incomplete set of tiles to be placed -- and also when they don't, since doing it routinely would cause slowdowns or non-matching tiles.
 
 [[/media/godot_issues/5575.gif|GIF demonstrating comment from proposal #5575 in Godot and Terrain Autotiler]]
 
