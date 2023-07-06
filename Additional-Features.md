@@ -1,6 +1,6 @@
 ## Corners and Sides Match Modes
 ### Minimal
-Default.
+Default 47-tile mode. Works exactly the same as Corners and Sides mode in the engine.
 
 ### Full
 256-tile mode. Matches diagonals.
@@ -24,6 +24,3 @@ If you're working with full 256-tiles for the first time, I highly recommend fol
 
 
 ## Primary Peering Terrains
-
-
-## Peering Terrain Priorities
