@@ -1,21 +1,19 @@
-### Godot 4 Issues and Proposals
-
 This plugin addresses the following issues and proposals from the main engine.
 
-#### [Issue #64300: Bugs with Godot Tilemap for 2x2 Corner Wang Tiles](https://github.com/godotengine/godot/issues/64300)
+### [Issue #64300: Bugs with Godot Tilemap for 2x2 Corner Wang Tiles](https://github.com/godotengine/godot/issues/64300)
 Godot 4's terrain algorithm can't fully update the neighboring tiles, and this causes problems in this issue when attempting to erase a single tile. Terrain Autotiler does fully update its neighbors.
 
 [[/media/godot_issues/64300.gif|GIF demonstrating issue #64300 in Godot 4 and Terrain Autotiler]]
 
 
-#### [Issue #76493: Godot 4 - TileMap Terrain paints incorrect tiles from unrelated terrains](https://github.com/godotengine/godot/issues/76493)
+### [Issue #76493: Godot 4 - TileMap Terrain paints incorrect tiles from unrelated terrains](https://github.com/godotengine/godot/issues/76493)
 
 Godot 4 does not choose peering bits between different terrains deterministically. They differ based on draw order, which tiles are available for update, and the terrain order in the TileSet. As seen with issue #70218 below, Terrain Autotiler also makes choices based on the terrain order in the TileSet. But in a case like this, it always prefers a solution that does not introduce a third terrain.
 
 [[/media/godot_issues/76493.gif|GIF demonstrating issue #76493 in Godot and Terrain Autotiler]]
 
 
-#### [Issue #70218: Terrain set gives unexpected results, algorithm creates bit masks impossible to express in 3x3 minimal](https://github.com/godotengine/godot/issues/70218)
+### [Issue #70218: Terrain set gives unexpected results, algorithm creates bit masks impossible to express in 3x3 minimal](https://github.com/godotengine/godot/issues/70218)
 This issue shows the editor choosing non-matching tiles when it has too many tiles to choose from. The MRP has many terrains, and a full 47-tile set for transitions back and forth between them. This means, for the water and beach tiles here, that there are 47 tiles of water on beach and 47 tiles of beach on water. Water is listed first.
 
 [[/media/godot_issues/70218_editor_before.gif|GIF demonstrating issue #70218 in Godot 4]]
@@ -52,7 +50,7 @@ Despite the differences in peering bit selection, the editor still chooses some 
 
 
 
-#### [Issue #73903: TileMap terrain system gives different results depending the order you place the tiles](https://github.com/godotengine/godot/issues/73903)
+### [Issue #73903: TileMap terrain system gives different results depending the order you place the tiles](https://github.com/godotengine/godot/issues/73903)
 
 This issues involves a Corners and Sides TileSet that is missing one tile. Godot sometimes draws it correctly in the end, sometimes doesn't, and when it doesn't the results are inconsistent. It also choose non-matching tiles as as you draw, even though there are always correct tiles available.
 
@@ -64,14 +62,14 @@ That being said, Terrain Autotiler is better optimized for working with full set
 
 
 
-#### [Issue #71829: Tilemap tools in terrain mode 'connect mode' and 'path mode' not behaving as described or in a predictable way.](https://github.com/godotengine/godot/issues/71829)
+### [Issue #71829: Tilemap tools in terrain mode 'connect mode' and 'path mode' not behaving as described or in a predictable way.](https://github.com/godotengine/godot/issues/71829)
 
 This issue requests a return of 256-tile corners and sides matching to draw diagonals. There is an open PR [Add a new terrain painting mode in TileMap to force diagonal connection #72030](https://github.com/godotengine/godot/pull/72030) to turn this matching into a new draw mode. As of 6/2023, I was unable to get it working correctly in the editor.
 
 [Terrain Autotiler includes 256-tile corners and sides mode as a sub-mode of Corners and Sides.](https://github.com/dandeliondino/terrain-autotiler/wiki/Additional-Features#full)
 
 
-#### [Proposal #5575: Rework the Tilemap terrain system to improve its usability](https://github.com/godotengine/godot-proposals/issues/5575)
+### [Proposal #5575: Rework the Tilemap terrain system to improve its usability](https://github.com/godotengine/godot-proposals/issues/5575)
 
 This was a proposal that addressed limitations of Godot 4's terrain system as of Oct 2022. Some aspects were merged into the main engine (like center bits). The author of the proposal (portponky) went on to create [Better Terrain](https://github.com/Portponky/better-terrain) to address the other points.
 
@@ -86,7 +84,7 @@ This was an interesting challenge to the algorithm. In order to work consistentl
 [[/media/godot_issues/5575.gif|GIF demonstrating comment from proposal #5575 in Godot and Terrain Autotiler]]
 
 
-#### Proposals regarding ignore bits and joining multiple terrains
+### Proposals regarding ignore bits and joining multiple terrains
 
 [Proposal #4689: Allow multiple terrain types as a tile's peering bits](https://github.com/godotengine/godot-proposals/issues/4689)
 
