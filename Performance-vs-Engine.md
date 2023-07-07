@@ -4,7 +4,7 @@ Godot 4's core algorithm iterates over all tiles in the terrain set for every ce
 
 Terrain Autotiler's speed scales by the cells updated, but also varies significantly by complexity. As expected, single combined updates using `set_cells_terrains` are faster than updating individual terrain separately via `set_cells_terrain_connect`. Because it chooses peering terrains deterministically, the tiles chosen are identical.
 
-Despite being in GDScript, Terrain Autotiler outperforms Godot 4 across all tested map sizes and complexities. Because it creates hundreds or thousands of objects during an update -- which are known to be slow in GDScript -- improved performance could be expected if porting it to C++.
+Terrain Autotiler outperforms Godot 4 across all tested map sizes and complexities, and is more accurate on complex maps. Because it creates hundreds or thousands of objects during an update -- which are known to be slow in GDScript -- improved performance could be expected if porting it to C++.
 
 These benchmark images were saved during GDScript unit tests with Terrain Autotiler 0.2.0 and Godot 4.1-rc3. All use the same Corners and Sides terrain set with 3 terrains.
 
