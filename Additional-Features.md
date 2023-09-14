@@ -26,8 +26,10 @@ If you're working with full 256-tiles for the first time, check out Echo in a Vo
 * TilePipe2 does not export a background tile in this template, but you can create it separately. Set the z-index of the background tile to -1.
 
 
-### Ignore Terrain Peering Bits
-Terrain Autotiler will look for any terrain named `@ignore` and treat its bits as ignore/wildcard bits similar to Godot 3.
+### Alternative terrains
+Any terrain with a name starting with '@' will be treated as an `alternative terrain`. By default, alternative terrains function like ignore bits in Godot 3, matching any other terrain. However, in the "Advanced" section in the TileSet inspector, you can instead give an alternative terrain a list of terrains to match.
+
+Note that you can only use alternative terrains for peering bits. The matching algorithm will ignore any tile whose center bit is assigned to an alternative terrain and it will not be placed. In addition, the matching list for alternative terrains can only contain regular terrains. It cannot contain other alternative terrains.
 
 
 ### Primary Peering Terrains
