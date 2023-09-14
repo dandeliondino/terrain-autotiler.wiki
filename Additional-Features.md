@@ -29,6 +29,12 @@ If you're working with full 256-tiles for the first time, check out Echo in a Vo
 ### Alternative terrains
 Any terrain with a name starting with '@' will be treated as an `alternative terrain`. By default, alternative terrains function like ignore bits in Godot 3, matching any other terrain. However, in the "Advanced" section in the TileSet inspector, you can instead give an alternative terrain a list of terrains to match.
 
+Here is an example using Kenney's [Pixel Platformer Industrial Expansion](https://www.kenney.nl/assets/pixel-platformer-industrial-expansion) tileset.
+
+<img width="449" alt="alt_terrain_industrial_setup" src="https://github.com/dandeliondino/terrain-autotiler/assets/68911895/8f30569c-cc7b-47bc-94ee-afc480853510">
+<img width="473" alt="alt_terrain_industrial_bitmask" src="https://github.com/dandeliondino/terrain-autotiler/assets/68911895/71aa0af2-7527-4e19-8f9c-bd465fc651ad">
+[[https://github-production-user-asset-6210df.s3.amazonaws.com/68911895/268094241-3a4edcac-cd9c-40ef-ba64-b5f3572e1929.gif|GIF demonstrating use of alternative terrains]]
+
 Note that you can only use alternative terrains for peering bits. The matching algorithm will ignore any tile whose center bit is assigned to an alternative terrain and it will not be placed. In addition, the matching list for alternative terrains can only contain regular terrains. It cannot contain other alternative terrains.
 
 
